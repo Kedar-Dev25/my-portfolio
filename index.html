@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedarnath | Full Stack Developer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --dark: #1a202c;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* --- Powerful Scroll Animations --- */
+        .reveal { opacity: 0; transition: all 1s ease; }
+        .fade-up { transform: translateY(50px); }
+        .fade-left { transform: translateX(-100px); }
+        .fade-right { transform: translateX(100px); }
+        
+        .active { opacity: 1; transform: translate(0, 0); }
+
+        /* Loader */
+        .loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .loader.hidden { display: none; }
+
+        /* Nav */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 700; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0 2rem; }
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.5rem; margin-bottom: 2.5rem; opacity: 0.9; }
+
+        /* Hero Buttons Wrapper */
+        .hero-btns { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s; border: 2px solid transparent; }
+        .btn-work { background: white; color: var(--primary); }
+        .btn-hire { background: transparent; color: white; border: 2px solid white; }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .btn-hire:hover { background: white; color: var(--primary); }
+
+        /* Sections General */
+        section { padding: 8rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 1rem; }
+        
+        /* Separate About Section */
+        #about { background: #fff; }
+        .about-box { display: flex; align-items: center; gap: 4rem; }
+        .about-img { flex: 1; }
+        .about-img img { width: 100%; border-radius: 20px; box-shadow: 20px 20px 60px #d9d9d9; }
+        .about-text { flex: 1.5; }
+        .about-text p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+
+        /* Separate Skills Section */
+        #skills { background: #f8faff; }
+        .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        .skill-card { background: white; padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; }
+        .skill-card:hover { transform: translateY(-10px); border-bottom: 5px solid var(--primary); }
+        .skill-card i { font-size: 3rem; margin-bottom: 1rem; color: var(--primary); }
+
+        /* Projects Section */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+        .p-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .p-img { height: 200px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: #bbb; }
+        .p-content { padding: 1.5rem; }
+        .p-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; background: #eef2ff; color: var(--primary); font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; }
+
+        /* Contact */
+        .social-box { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; }
+        .circle-link { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; text-decoration: none; transition: 0.5s; }
+        .circle-link:hover { transform: scale(1.2) rotate(360deg); }
+
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem; }
+
+        @media (max-width: 768px) {
+            .about-box { flex-direction: column; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-btns { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader" id="loader"><div style="color:white; font-size:2rem;">Loading...</div></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Kedarnath</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <h1 class="reveal fade-up">Kedarnath Mandal</h1>
+        <p class="reveal fade-up">Full Stack Developer & Entrepreneur</p>
+        <div class="hero-btns reveal fade-up">
+            <a href="#projects" class="btn btn-work">Explore My Work</a>
+            <a href="#contact" class="btn btn-hire">Hire Me</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header reveal fade-up">
+                <h2>About Me</h2>
+            </div>
+            <div class="about-box">
+                <div class="about-img reveal fade-left">
+                    <img src="profile.jpg" alt="Kedarnath profile">
+                </div>
+                <div class="about-text reveal fade-right">
+                    <h3>Building the future with Code</h3>
+                    <p>I am a driven Full Stack Developer with a knack for turning complex problems into elegant digital solutions. My passion for technology led me to start <strong>Diplomart</strong> during my school days, giving me a unique perspective on both business and development.</p>
+                    <p>I specialize in creating seamless user experiences and robust backends. I believe in continuous learning and staying updated with the latest industry standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-header reveal fade-up">
+                <h2>Technical Expertise</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-card reveal fade-up">
+                    <i class="fab fa-java"></i>
+                    <h3>Java</h3>
+                    <p>Backend Logic & Data Structures</p>
+                </div>
+                <div class="skill-card reveal fade-up">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Spring Boot</h3>
+                    <p>Robust Microservices & APIs</p>
+                </div>
+                <div class="skill-card reveal fade-up">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                    <p>Interactive Frontend Logic</p>
+                </div>
+                <div class="skill-card reveal fade-up">
+                    <i class="fas fa-database"></i>
+                    <h3>SQL / MySQL</h3>
+                    <p>Database Management</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-header reveal fade-up">
+                <h2>Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="p-card reveal fade-up">
+                    <div class="p-img">Diplomart</div>
+                    <div class="p-content">
+                        <span class="p-tag">Full Stack Startup</span>
+                        <h3>Diplomart E-Commerce</h3>
+                        <p>A complete online shopping ecosystem developed as a school venture.</p>
+                    </div>
+                </div>
+                <div class="p-card reveal fade-up">
+                    <div class="p-img">Social Friend</div>
+                    <div class="p-content">
+                        <span class="p-tag">Full Stack Web App</span>
+                        <h3>Social Friend</h3>
+                        <p>A networking platform for real-time interaction and friend requests.</p>
+                    </div>
+                </div>
+                <div class="p-card reveal fade-up">
+                    <div class="p-img">Weather App</div>
+                    <div class="p-content">
+                        <span class="p-tag">Pure Frontend</span>
+                        <h3>Live Weather Dashboard</h3>
+                        <p>Real-time data fetching using Weather APIs and JS Fetch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container" style="text-align: center;">
+            <div class="section-header reveal fade-up">
+                <h2>Let's Connect</h2>
+                <p>Feel free to reach out via Email or Social Media</p>
+            </div>
+            <p class="reveal fade-up" style="font-size: 1.2rem;">Email: <strong>kedar.code7@gmail.com</strong></p>
+            <div class="social-box">
+                <a href="https://github.com/Kedar-Dev25" target="_blank" class="circle-link reveal fade-up"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/kedarnath-mandal-74299a399/" target="_blank" class="circle-link reveal fade-up"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:kedar.code7@gmail.com" class="circle-link reveal fade-up"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 Kedarnath Mandal. All Rights Reserved.</p></footer>
+
+    <script>
+        // Remove Loader
+        window.onload = () => { document.getElementById('loader').classList.add('hidden'); reveal(); };
+
+        // Scroll Animation Observer
+        function reveal() {
+            let reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+    </script>
+</body>
+</html>
